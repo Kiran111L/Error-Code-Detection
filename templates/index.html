@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shannon–Fano + Hamming Code</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+  <h1>Shannon–Fano + Hamming Code Visualizer</h1>
+
+  {% if not step %}
+  <!-- Step 1: Compression -->
+  <form method="POST" action="{{ url_for('compress') }}">
+    <label>Enter text to compress:</label>
+    <input type="text" name="text" placeholder="Enter message..." required>
+    <button type="submit">Run Compression</button>
+  </form>
+  {% endif %}
+
+  {% if text %}
+  <div class="output">
+    <h2>Input: "{{ text }}"</h2>
+
+    {% if codes %}
+    <h3>Shannon–Fano Mapping:</h3>
+    <table>
+      <tr><th>Symbol</th><th>Probability</th><th>Code</th></tr>
+      {% for c in codes %}
+      <tr>
+        <td>{{ c.original }}</td>
+        <td>{{ "%.4f"|format(c.probability) }}</td>
+        <td>{{ c.code }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+
+    {% if bitstream %}
+    <h3>Encoded Bitstream:</h3>
+    <p class="bit">{{ bitstream }}</p>
+    {% endif %}
+
+    {% if encoded %}
+    <h3>After Hamming Encoding (with redundancy):</h3>
+    <p class="bit">{{ encoded }}</p>
+    {% endif %}
+
+    {% if step == "flip" %}
+    <!-- Step 2: Flip Bit -->
+    <form method="POST" action="{{ url_for('flip') }}" class="flip-form">
+      <label>Enter bit index to flip:</label>
+      <input type="number" name="flip_index" placeholder="e.g., 5" min="0">
+      <button type="submit">Simulate Transmission</button>
+    </form>
+    {% endif %}
+
+    {% if error_info %}
+    <div class="error-box">
+      <h3>⚠️ Simulated Transmission Error</h3>
+
+      {% if error_info.flipped_index >= 0 %}
+      <p><strong>Bit flipped at index:</strong> {{ error_info.flipped_index }}</p>
+      {% else %}
+      <p><strong>No bit flipped (you skipped it).</strong></p>
+      {% endif %}
+
+      <p><strong>Error detected at position:</strong> {{ error_info.error_index }}</p>
+
+      <h4>Received Bitstream:</h4>
+      <p class="bit">{{ error_info.received }}</p>
+
+      <h4>Corrected Bitstream:</h4>
+      <p class="bit">{{ error_info.corrected }}</p>
+
+      {% if error_info.error_index != 0 %}
+      <p class="success">✅ Error successfully detected and corrected.</p>
+      {% else %}
+      <p class="success">✅ No error detected (transmission clean).</p>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+</body>
+</html>

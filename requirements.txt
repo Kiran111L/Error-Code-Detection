@@ -1,0 +1,9 @@
+# Core dependencies
+numpy==1.26.4
+matplotlib==3.9.2
+
+# Optional - if you plan to use bit manipulation or CLI arguments
+bitstring==4.2.3
+
+# Optional - if you print tables or formatted text outputs
+tabulate==0.9.0

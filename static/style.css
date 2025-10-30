@@ -1,0 +1,103 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #101820;
+    color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+
+.container {
+    background: #1c1f26;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    width: 700px;
+}
+
+h1 {
+    text-align: center;
+    color: #00b7ff;
+    margin-bottom: 25px;
+}
+
+form {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: #222831;
+    color: #fff;
+    outline: none;
+}
+
+button {
+    background: #00b7ff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #008ecb;
+}
+
+.output {
+    margin-top: 20px;
+    background: #222831;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+
+th, td {
+    border-bottom: 1px solid #444;
+    padding: 8px;
+    text-align: center;
+}
+
+.error-box {
+    background-color: #222;
+    color: #eee;
+    padding: 15px;
+    margin-top: 20px;
+    border-left: 4px solid #ff5555;
+    border-radius: 8px;
+}
+
+.error-box h3 {
+    color: #ff6666;
+    margin-bottom: 10px;
+}
+
+.success {
+    color: #66ff99;
+    font-weight: bold;
+}
+
+/* --- Unified BIT BOX styling --- */
+.bit {
+    background-color: #0b0f14;
+    color: #0f0;
+    padding: 10px;
+    border-radius: 6px;
+    word-wrap: break-word;
+    font-family: monospace;
+    overflow-wrap: break-word;
+}
